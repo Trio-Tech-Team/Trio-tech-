@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trio Tech Team | T.T.T.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. THEME VARIABLES */
+        :root {
+            --bg: #050505;
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255,255,255,0.08);
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --gold: #D4AF37;
+            --glow-color: rgba(59, 130, 246, 0.15);
+            --headline-grad: linear-gradient(to bottom, #fff 40%, #999);
+        }
+
+        body.light-mode {
+            --bg: #ffffff;
+            --text-main: #111111;
+            --text-muted: #4b5563;
+            --card-bg: rgba(0, 0, 0, 0.03);
+            --card-border: rgba(0,0,0,0.1);
+            --glow-color: rgba(59, 130, 246, 0.08);
+            --headline-grad: linear-gradient(to bottom, #000 40%, #666);
+        }
+
+        /* 2. CORE LAYOUT */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 5%; 
+            overflow-x: hidden;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        /* THEME TOGGLE - RIGHT */
+        .theme-btn {
+            position: absolute;
+            top: 20px;
+            right: 5%;   
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        /* LANGUAGE TOGGLE - LEFT */
+        .lang-btn {
+            position: absolute;
+            top: 20px;
+            left: 5%;   
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 800;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .theme-btn:hover, .lang-btn:hover { 
+            transform: scale(1.1);
+            border-color: var(--accent-blue);
+        }
+
+        /* 3. TYPOGRAPHY & TRANSLATION LOGIC */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            text-align: center;
+            z-index: 1;
+            /* THIS IS THE MAGIC FADE ANIMATION */
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        /* Default English State */
+        .lang-ar { display: none; font-family: 'Cairo', sans-serif; }
+        .lang-en { display: inline-block; }
+
+        /* Arabic State */
+        body.ar-mode .container { direction: rtl; } 
+        body.ar-mode .lang-en { display: none; }
+        body.ar-mode .lang-ar { display: inline-block; }
+        body.ar-mode p.lang-ar { display: block; }
+        body.ar-mode .card { text-align: right; }
+
+        header { margin-bottom: 60px; }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 10px;
+            background: var(--headline-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: 0.5s;
+        }
+
+        .sub-head {
+            color: var(--accent-blue);
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-size: 1rem;
+            direction: ltr; 
+        }
+
+        .about {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 20px auto 0 auto;
+            line-height: 1.6;
+        }
+
+        /* 4. THE BENTO GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 60px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 35px;
+            border-radius: 24px;
+            backdrop-filter: blur(10px);
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-8px);
+        }
+
+        .card h3 { font-size: 1.6rem; margin-bottom: 5px; color: var(--text-main); }
+        .card p { margin-top: 10px; color: var(--text-muted); font-size: 1rem; line-height: 1.6; }
+
+        /* 5. THE COLORFUL BUTTON */
+        .btn-container { margin-top: 60px; }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            padding: 22px 60px;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.3rem;
+            transition: 0.3s;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 45px rgba(139, 92, 246, 0.5);
+        }
+
+        .glow {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80vw; height: 80vh;
+            background: radial-gradient(circle, var(--glow-color) 0%, transparent 70%);
+            z-index: -1;
+            transition: 0.5s;
+        }
+    </style>
+</head>
+<body id="main-body">
+
+    <button class="lang-btn" onclick="toggleLang()" id="lang-btn">AR</button>
+    <button class="theme-btn" onclick="toggleTheme()" id="theme-btn">🌙</button>
+
+    <div class="glow"></div>
+
+    <div class="container" id="content-container">
+        <header>
+            <div class="sub-head">Trio Tech Team (T.T.T.)</div>
+            
+            <h1>
+                <span class="lang-en">Next-Gen Digital</span>
+                <span class="lang-ar">الجيل القادم من الرقمية</span>
+            </h1>
+            
+            <p class="about">
+                <span class="lang-en">We are a team of developers and designers ready to transform your brand into a digital reality.</span>
+                <span class="lang-ar">نحن فريق من المطورين والمصممين جاهزون لتحويل علامتك التجارية إلى واقع رقمي استثنائي.</span>
+            </p>
+        </header>
+
+        <div class="grid">
+            <div class="card">
+                <h3 style="color: var(--gold);">
+                    <span class="lang-en">Unbeatable Value</span>
+                    <span class="lang-ar">أفضل قيمة</span>
+                </h3>
+                <p>
+                    <span class="lang-en">Premium quality at Egypt's most competitive rates. High-end results, no compromises.</span>
+                    <span class="lang-ar">جودة عالمية بأفضل الأسعار التنافسية في السوق المصري. نتائج احترافية بلا تنازلات.</span>
+                </p>
+            </div>
+
+            <div class="card">
+                <h3 style="color: var(--accent-blue);">
+                    <span class="lang-en">Rapid Delivery</span>
+                    <span class="lang-ar">تسليم فوري</span>
+                </h3>
+                <p>
+                    <span class="lang-en">High-speed development cycles. We ship production-ready code while others are still planning.</span>
+                    <span class="lang-ar">تطوير فائق السرعة. نحن نقوم بتسليم المواقع الجاهزة للعمل بينما لا يزال الآخرون يخططون.</span>
+                </p>
+            </div>
+
+            <div class="card">
+                <h3 style="color: var(--accent-purple);">
+                    <span class="lang-en">Limited Offer</span>
+                    <span class="lang-ar">عرض محدود</span>
+                </h3>
+                <p>
+                    <span class="lang-en">Special introductory rates for our first 10 partners. Start your project today.</span>
+                    <span class="lang-ar">أسعار حصرية وتنافسية لأول ١٠ شركاء ينضمون إلينا. ابدأ مشروعك اليوم.</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <a href="mailto:triotechteamegy@gmail.com?subject=Project Inquiry" class="btn">
+                <span class="lang-en">Start Your Project</span>
+                <span class="lang-ar">ابدأ مشروعك الآن</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Light/Dark Mode
+        function toggleTheme() {
+            const body = document.getElementById('main-body');
+            const btn = document.getElementById('theme-btn');
+            body.classList.toggle('light-mode');
+            
+            if (body.classList.contains('light-mode')) {
+                btn.innerText = '☀️';
+            } else {
+                btn.innerText = '🌙';
+            }
+        }
+
+        // Language Toggle with Premium Animation
+        function toggleLang() {
+            const body = document.getElementById('main-body');
+            const langBtn = document.getElementById('lang-btn');
+            const container = document.getElementById('content-container');
+            
+            // 1. Fade the whole container out slightly
+            container.style.opacity = '0';
+            container.style.transform = 'scale(0.98)';
+            
+            // 2. Wait exactly 0.3 seconds (matching the CSS transition) to swap the text
+            setTimeout(() => {
+                body.classList.toggle('ar-mode');
+                
+                if (body.classList.contains('ar-mode')) {
+                    langBtn.innerText = 'EN';
+                } else {
+                    langBtn.innerText = 'AR';
+                }
+                
+                // 3. Fade the container back in with the new language and flipped layout
+                container.style.opacity = '1';
+                container.style.transform = 'scale(1)';
+            }, 300);
+        }
+    </script>
+</body>
+</html>
